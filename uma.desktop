@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=uma terminal
+GenericName=Terminal
+Comment=A lightweight terminal emulator with an image background
+Exec=uma %f
+Icon=uma
+Terminal=false
+Categories=System;TerminalEmulator;
+Keywords=uma;terminal;console;shell;command;prompt;background;image;
+StartupNotify=true
+StartupWMClass=uma

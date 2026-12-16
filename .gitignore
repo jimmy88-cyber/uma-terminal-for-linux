@@ -1,0 +1,5 @@
+/uma
+/build/
+.vscode/
+*.o
+*.out
