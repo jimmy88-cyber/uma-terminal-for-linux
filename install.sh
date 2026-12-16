@@ -14,7 +14,17 @@ PREFIX="${PREFIX:-$HOME/.local}"
 ADD_DESKTOP_SHORTCUT=0
 
 usage() {
-    sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'
+    cat <<'EOF'
+Install uma (binary, icon and desktop entry).
+
+Usage:
+  ./install.sh              install for the current user (~/.local)
+  ./install.sh --system     install system-wide (/usr/local, needs root)
+  ./install.sh --desktop    also add a shortcut on ~/Desktop
+
+Environment:
+  PREFIX=/some/prefix       override the install prefix
+EOF
 }
 
 for arg in "$@"; do
@@ -26,8 +36,30 @@ for arg in "$@"; do
     esac
 done
 
-SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+REPO_URL="${UMA_REPO_URL:-https://github.com/jimmy88-cyber/uma-terminal-for-linux}"
+BRANCH="${UMA_BRANCH:-master}"
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || pwd)"
 cd "$SCRIPT_DIR"
+
+# When run through "curl ... | bash" there is no source tree next to the
+# script, so download the repository archive first.
+if [ ! -f uma.c ]; then
+    if ! command -v curl >/dev/null 2>&1 || ! command -v tar >/dev/null 2>&1; then
+        echo "error: curl and tar are required for a remote install" >&2
+        echo "       alternatively, clone the repository and run ./install.sh" >&2
+        exit 1
+    fi
+    TMP_DIR="$(mktemp -d)"
+    trap 'rm -rf "$TMP_DIR"' EXIT
+    ARCHIVE_URL="${UMA_ARCHIVE_URL:-$REPO_URL/archive/refs/heads/$BRANCH.tar.gz}"
+    echo "==> Downloading uma sources"
+    if ! curl -fsSL "$ARCHIVE_URL" | tar -xz -C "$TMP_DIR" --strip-components=1; then
+        echo "error: could not download $ARCHIVE_URL" >&2
+        exit 1
+    fi
+    cd "$TMP_DIR"
+fi
 
 if ! command -v gcc >/dev/null 2>&1 || ! command -v pkg-config >/dev/null 2>&1; then
     echo "error: gcc and pkg-config are required" >&2

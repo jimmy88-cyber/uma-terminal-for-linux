@@ -7,19 +7,28 @@ and lets you put an image behind the terminal text.
 
 ## Quick install
 
-Replace `YOUR-USERNAME` with your GitHub account. On Debian or Ubuntu,
-install the build packages once, then run the install command:
+On Debian or Ubuntu, install the build packages once:
 
 ```sh
-sudo apt install git build-essential pkg-config libgtk-3-dev libvte-2.91-dev
+sudo apt install git curl build-essential pkg-config libgtk-3-dev libvte-2.91-dev
 ```
+
+Then install with one command:
 
 ```sh
-git clone https://github.com/YOUR-USERNAME/uma.git && cd uma && ./install.sh
+curl -fsSL https://raw.githubusercontent.com/jimmy88-cyber/uma-terminal-for-linux/master/install.sh | bash
 ```
 
-That is the whole install. After it finishes, open your app menu or press
-`Super` and type **uma terminal**; the app appears under that name. See
+Or clone the repository and run the script:
+
+```sh
+git clone https://github.com/jimmy88-cyber/uma-terminal-for-linux.git
+cd uma-terminal-for-linux
+./install.sh
+```
+
+Both install to `~/.local`. After that, open your app menu or press `Super`
+and type **uma terminal**; the app appears under that name. See
 [Install](#install) for other distributions and options.
 
 ## Features
@@ -48,7 +57,7 @@ That is the whole install. After it finishes, open your app menu or press
 Debian / Ubuntu:
 
 ```sh
-sudo apt install build-essential pkg-config libgtk-3-dev libvte-2.91-dev
+sudo apt install git curl build-essential pkg-config libgtk-3-dev libvte-2.91-dev
 ```
 
 Fedora:
