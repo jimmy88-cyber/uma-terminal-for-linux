@@ -1,7 +1,19 @@
-# uma
+<p align="center">
+  <img src="docs/pic1.png" alt="uma icon" width="88" />
+</p>
 
-A lightweight Linux terminal emulator written in C with GTK 3 and VTE (~43 KB binary).
-Features tabs in the header bar showing each tab's current path, plus custom background images.
+<h1 align="center">uma</h1>
+
+<p align="center">
+  A lightweight Linux terminal emulator written in C with GTK 3 and VTE (~43 KB binary).<br />
+  Features tabs in the header bar showing each tab's current path, plus custom background images.
+</p>
+
+## Screenshots
+
+![uma maximized with multiple path tabs and a background image](docs/pic2.png)
+
+![uma window on the Ubuntu desktop](docs/pic3.png)
 
 ## Features
 
@@ -106,6 +118,7 @@ rm -rf ~/.config/uma
 | `icons/` | App icon (`uma.svg` and rendered PNG sizes) |
 | `uma.desktop` | Desktop menu entry |
 | `install.sh` | Build and install script |
+| `docs/` | Screenshots and icon preview (`pic1.png`, `pic2.png`, `pic3.png`) |
 | `~/.config/uma/uma.conf` | Saved background image path (created at runtime) |
 
 ---
