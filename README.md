@@ -38,7 +38,8 @@ and type **uma terminal**; the app appears under that name. See
 - Any image supported by gdk-pixbuf can be used as the terminal background.
   The image is scaled to cover the window.
 - Choose the background from the header bar or pass a file when starting the
-  program.
+  program. The last image is remembered in `~/.config/uma/uma.conf` and
+  loaded again next time.
 - Copy and paste with `Ctrl+Shift+C` and `Ctrl+Shift+V`.
 - Runs the shell from `$SHELL`, falling back to `/bin/sh`.
 - Ships with an icon and a desktop entry, so it appears in the application
@@ -114,7 +115,10 @@ strip uma
 ```
 
 The second form sets the background image when the window opens. You
-can change it later with the image button in the header bar.
+can change it later with the image button in the header bar. Every image
+that loads successfully is saved as the default, so the next `./uma`
+opens with it; if the file has been moved or deleted, uma starts without
+a background and clears the saved value.
 
 The image is redrawn by uma itself, so no compositor is required for it to
 appear. JPEG and PNG work on every distribution; other formats depend on the
@@ -159,6 +163,12 @@ rm -f ~/.local/share/icons/hicolor/scalable/apps/uma.svg
 update-desktop-database ~/.local/share/applications
 ```
 
+To also forget the remembered background image:
+
+```sh
+rm -rf ~/.config/uma
+```
+
 For a system install, remove the same files under `/usr/local` with `sudo`.
 
 ## Keyboard shortcuts
@@ -177,6 +187,7 @@ For a system install, remove the same files under `/usr/local` with `sudo`.
 | `uma.desktop` | Desktop entry |
 | `install.sh` | Build and install script |
 | `docs/screenshot.png` | Screenshot used in this README |
+| `~/.config/uma/uma.conf` | Created at runtime; remembers the background image path |
 
 ## Compatibility
 
